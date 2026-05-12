@@ -1,0 +1,73 @@
+import '../model.dart';
+List<KKitob> yangiKitoblar = [
+  KKitob(
+    Mualif: Koptill(ozbekcha: "Tohir Malik", ruscha: "Тохир Малик", ingilzch: "Tohir Malik"),
+    nomi: Koptill(ozbekcha: "Shaytanat", ruscha: "Шайтанат", ingilzch: "Shaytanat"),
+    rasim: "assets/kitoblar/img_10.png",
+    Janir: Koptill(ozbekcha: "Detektiv", ruscha: "Детектив", ingilzch: "Detective"),
+    yukalndigan_vaqt: DateTime(2026,6,2,12,12),
+  ),
+  KKitob(
+    Mualif: Koptill(ozbekcha: "Fyodor Dostoyevskiy", ruscha: "Федор Достоевский", ingilzch: "Fyodor Dostoevsky"),
+    nomi: Koptill(ozbekcha: "Jinoyat va Jazo", ruscha: "Преступление и наказание", ingilzch: "Crime and Punishment"),
+    rasim: "assets/kitoblar/img_11.png",
+    Janir: Koptill(ozbekcha: "Psixologik Roman", ruscha: "Психологический роман", ingilzch: "Psychological Novel"),
+    yukalndigan_vaqt: DateTime(2026,5,12,00,00),
+  ),
+  KKitob(
+    Mualif: Koptill(ozbekcha: "Dale Carnegie", ruscha: "Дейл Карнеги", ingilzch: "Dale Carnegie"),
+    nomi: Koptill(ozbekcha: "Do'st orttirish san'ati", ruscha: "Как завоевывать друзей", ingilzch: "How to Win Friends"),
+    rasim: "assets/kitoblar/img_12.png",
+    Janir: Koptill(ozbekcha: "Psixologiya", ruscha: "Психология", ingilzch: "Psychology"),
+    yukalndigan_vaqt: DateTime(2026,05,30,00,00),
+  ),
+  KKitob(
+    Mualif: Koptill(ozbekcha: "Gabriel Garcia Marquez", ruscha: "Габриэль Гарсия Маркес", ingilzch: "Gabriel Garcia Marquez"),
+    nomi: Koptill(ozbekcha: "Yolg'izlikning yuz yili", ruscha: "Сто лет одиночества", ingilzch: "One Hundred Years of Solitude"),
+    rasim: "assets/kitoblar/img_13.png",
+    Janir: Koptill(ozbekcha: "Realizm", ruscha: "Реализм", ingilzch: "Realism"),
+    yukalndigan_vaqt: DateTime(2026,05,25,00,00),
+  ),
+  KKitob(
+    Mualif: Koptill(ozbekcha: "Ernest Hemingway", ruscha: "Эрнест Хемингуэй", ingilzch: "Ernest Hemingway"),
+    nomi: Koptill(ozbekcha: "Chol va dengiz", ruscha: "Старик и море", ingilzch: "The Old Man and the Sea"),
+    rasim: "assets/kitoblar/img_14.png",
+    Janir: Koptill(ozbekcha: "Qissa", ruscha: "Повесть", ingilzch: "Novella"),
+    yukalndigan_vaqt: DateTime(2026,06,01,00,00),
+  ),
+  KKitob(
+    Mualif: Koptill(ozbekcha: "O'tkir Hoshimov", ruscha: "Уткир Хашимов", ingilzch: "Utkir Hoshimov"),
+    nomi: Koptill(ozbekcha: "Ikki eshik orasi", ruscha: "Между двух дверей", ingilzch: "Between Two Doors"),
+    rasim: "assets/kitoblar/img_15.png",
+    Janir: Koptill(ozbekcha: "Roman", ruscha: "Роман", ingilzch: "Novel"),
+    yukalndigan_vaqt:DateTime(2026,06,01,00,00),
+  ),
+  KKitob(
+    Mualif: Koptill(ozbekcha: "J.K. Rowling", ruscha: "Дж. К. Роулинг", ingilzch: "J.K. Rowling"),
+    nomi: Koptill(ozbekcha: "Garri Potter", ruscha: "Гарри Поттер", ingilzch: "Harry Potter"),
+    rasim: "assets/kitoblar/img_16.png",
+    Janir: Koptill(ozbekcha: "Fentezi", ruscha: "Фэнтези", ingilzch: "Fantasy"),
+    yukalndigan_vaqt: DateTime(2026,05,15,00,00),
+  ),
+  KKitob(
+    Mualif: Koptill(ozbekcha: "Napoleon Hill", ruscha: "Наполеон Хилл", ingilzch: "Napoleon Hill"),
+    nomi: Koptill(ozbekcha: "O'yla va boyi", ruscha: "Думай и богатей", ingilzch: "Think and Grow Rich"),
+    rasim: "assets/kitoblar/img_17.png",
+    Janir: Koptill(ozbekcha: "Muvaffaqiyat", ruscha: "Успех", ingilzch: "Success"),
+    yukalndigan_vaqt: DateTime(2026,05,25,00,00),
+  ),
+  KKitob(
+    Mualif: Koptill(ozbekcha: "Antoine de Saint-Exupéry", ruscha: "Антуан де Сент-Экзюпери", ingilzch: "Antoine de Saint-Exupéry"),
+    nomi: Koptill(ozbekcha: "Kichkina shahzoda", ruscha: "Маленький принц", ingilzch: "The Little Prince"),
+    rasim: "assets/kitoblar/img_18.png",
+    Janir: Koptill(ozbekcha: "Ertak", ruscha: "Сказка", ingilzch: "Fable"),
+    yukalndigan_vaqt:DateTime(2026,05,27,00,00),
+  ),
+  KKitob(
+    Mualif: Koptill(ozbekcha: "Robin Sharma", ruscha: "Робин Шарма", ingilzch: "Robin Sharma"),
+    nomi: Koptill(ozbekcha: "O'lsang kim yig'laydi?", ruscha: "Кто заплачет, когда ты умрешь?", ingilzch: "Who Will Cry When You Die?"),
+    rasim: "assets/kitoblar/img_19.png",
+    Janir: Koptill(ozbekcha: "Motivatsiya", ruscha: "Мотивация", ingilzch: "Motivation"),
+    yukalndigan_vaqt: DateTime(2026,06,01,00,00),
+  ),
+];
