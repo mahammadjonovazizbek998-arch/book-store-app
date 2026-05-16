@@ -1,25 +1,30 @@
 import 'package:flutter/cupertino.dart';
-import 'package:provider/provider.dart';
 
 import '../model/model.dart';
 
-class Savat_provydir extends ChangeNotifier {
-  int selectedIndex = 0;
-  List<Savad_p> Svad_p = [];
-  double qiymat = 0;
+class SavatProvydir extends ChangeNotifier {
+  int _selectedIndex = 0;
+  int get selectedIndex=>_selectedIndex;
+  List<SavadP> svadP = [];
+  double _qiymat = 0;
+  double get qiymat=>_qiymat;
+  int _kotonSoni = 0;
+  int get kotonSoni=>_kotonSoni;
+  double _jamiSumma = 0;
+  double get jamiSumma=>_jamiSumma;
 
-  void BotiNBArAlmashtir(int yangiIndeks) {
-    selectedIndex = yangiIndeks;
+  void botiNBArAlmashtir(int yangiIndeks) {
+    _selectedIndex = yangiIndeks;
     notifyListeners();
   }
 
-  void Add(Kitob model) {
-    int index = Svad_p.indexWhere((elmane) => elmane.kitob == model);
+  void add(Kitob model) {
+    int index = svadP.indexWhere((elmane) => elmane.kitob == model);
     if (index == -1) {
-      Savad_p savad_p = Savad_p(kitob: model, son: 1);
-      Svad_p.add(savad_p);
+      SavadP savadgaMalumotYigish = SavadP(kitob: model, son: 1);
+      svadP.add(savadgaMalumotYigish);
     } else {
-      Svad_p.removeAt(index);
+      svadP.removeAt(index);
     }
     suma();
     notifyListeners();
@@ -27,7 +32,7 @@ class Savat_provydir extends ChangeNotifier {
   }
 
   bool holat(Kitob model) {
-    int index = Svad_p.indexWhere((elmane) => elmane.kitob == model);
+    int index = svadP.indexWhere((elmane) => elmane.kitob == model);
     if (index == -1) {
       return false;
     } else {
@@ -36,9 +41,9 @@ class Savat_provydir extends ChangeNotifier {
   }
 
   void suma() {
-    qiymat = 0;
-    if (Svad_p.isNotEmpty) {
-      for (var kitobHolat in Svad_p) {
+    _qiymat = 0;
+    if (svadP.isNotEmpty) {
+      for (var kitobHolat in svadP) {
         double summa = 0;
         if (kitobHolat.kitob.chegirma == null) {
           summa = kitobHolat.kitob.narhi.toDouble();
@@ -46,22 +51,22 @@ class Savat_provydir extends ChangeNotifier {
           summa =
               kitobHolat.kitob.narhi * (1 - (kitobHolat.kitob.chegirma! / 100));
         }
-        qiymat += summa;
+        _qiymat += summa;
       }
     }
   }
 
-  void cler(Savad_p kitonlar) {
-    int index = Svad_p.indexWhere((hoat) => hoat == kitonlar);
+  void cler(SavadP kitonlar) {
+    int index = svadP.indexWhere((hoat) => hoat == kitonlar);
     if (index != -1) {
-      Svad_p.removeAt(index);
+      svadP.removeAt(index);
       suma();
     }
     notifyListeners();
     ummiySumma();
   }
 
-  double kitob(Savad_p kitob) {
+  double kitob(SavadP kitob) {
     if (kitob.kitob.chegirma == null) {
       return kitob.kitob.narhi.toDouble();
     } else {
@@ -69,20 +74,20 @@ class Savat_provydir extends ChangeNotifier {
     }
   }
 
-  void add(Savad_p kitob) {
-    int index = Svad_p.indexWhere((holat) => holat == kitob);
+  void plus(SavadP kitob) {
+    int index = svadP.indexWhere((holat) => holat == kitob);
     if (index != -1) {
-      Svad_p[index].son += 1;
+      svadP[index].son += 1;
     }
     notifyListeners();
     ummiySumma();
   }
 
-  void minus(Savad_p kitob) {
-    int index = Svad_p.indexWhere((holat) => holat == kitob);
+  void minus(SavadP kitob) {
+    int index = svadP.indexWhere((holat) => holat == kitob);
     if (index != -1) {
-      if (Svad_p[index].son > 1) {
-        Svad_p[index].son -= 1;
+      if (svadP[index].son > 1) {
+        svadP[index].son -= 1;
       } else {
         cler(kitob);
       }
@@ -91,17 +96,17 @@ class Savat_provydir extends ChangeNotifier {
     ummiySumma();
   }
 
-  int kiton_soni() {
-    int koton_soni = 0;
-    for (var qiyma in Svad_p) {
-      koton_soni += qiyma.son;
+  int kitonSoni() {
+    _kotonSoni=0;
+    for (var qiyma in svadP) {
+      _kotonSoni += qiyma.son;
     }
-    return koton_soni;
+    return _kotonSoni;
   }
 
   double ummiySumma() {
-    double jamiSumma = 0;
-    for (var element in Svad_p) {
+   _jamiSumma=0;
+    for (var element in svadP) {
       double bittaKitobNarxi = 0;
       if (element.kitob.chegirma != null) {
         bittaKitobNarxi =
@@ -109,10 +114,17 @@ class Savat_provydir extends ChangeNotifier {
       } else {
         bittaKitobNarxi = element.kitob.narhi.toDouble();
       }
-      jamiSumma += (bittaKitobNarxi * element.son);
+      _jamiSumma += (bittaKitobNarxi * element.son);
     }
-    qiymat = jamiSumma;
+    _qiymat = _jamiSumma;
 
-    return jamiSumma;
+    return _jamiSumma;
+  }
+  void sotibOlish(){
+for (var obekt in svadP) {
+  obekt.kitob.sOldimi=true;
+}
+svadP.clear();
+notifyListeners();
   }
 }

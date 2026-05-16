@@ -4,34 +4,41 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../model/model.dart';
 
+
 class Tillar extends ChangeNotifier {
   int _holat = 0;
 
   int get holat => _holat;
-  int? user_malumot = null;
+  int? _userMalumot;
+  int? get userMalumot=>_userMalumot;
   bool rechim = false;
+  int _chipHolat = 0;
+  int get chipHolat=>_chipHolat;
+  bool _tahrilash = false;
+  bool get tahrilash=>_tahrilash;
+  SharedPreferences? _prefs;
+  String selectedCity = 'UZB';
 
   Tillar() {
-    hotirdan_oqish();
-    User_hoalti();
-    kun_tun_o();
+    _initPrefs();
   }
-  String selectedCity = 'UZB';
-  void kun_tun_y(bool rechimtanlash) async {
+  Future<void>_initPrefs()async{
+    _prefs=await SharedPreferences.getInstance();
+    await hotirdanOqish();
+    await userHoalti();
+    await kunTunO();
+    notifyListeners();
+  }
+  void kunTunY(bool rechimtanlash) async {
     rechim = rechimtanlash;
     notifyListeners();
-    final ozgarishni_saqlash = await SharedPreferences.getInstance();
-    await ozgarishni_saqlash.setBool("kun tun rejim", rechimtanlash);
+    await _prefs?.setBool("kun tun rejim", rechimtanlash);
   }
-
-  Future<void> kun_tun_o() async {
-    final ozgarishni_saqlash = await SharedPreferences.getInstance();
-    rechim = ozgarishni_saqlash.getBool("kun tun rejim") ?? false;
+  Future<void> kunTunO() async {
+    rechim =_prefs?.getBool("kun tun rejim") ?? false;
   }
-
-  Future<void> hotirdan_oqish() async {
-    final ozgarishni_saqlash = await SharedPreferences.getInstance();
-    _holat = ozgarishni_saqlash.getInt("til ozgarish") ?? 0;
+  Future<void> hotirdanOqish() async {
+    _holat = _prefs?.getInt("til ozgarish") ?? 0;
     if(_holat==0){
       selectedCity="UZB";
     }else if(_holat==1){
@@ -40,47 +47,38 @@ class Tillar extends ChangeNotifier {
       selectedCity='RU';
     }
   }
-
-  void Ozgaragn_till(String holat) async {
+  void ozgaragnTill(String holat) async {
     if(holat=="UZB"){
       _holat = 0;
       notifyListeners();
-      final ozgarishni_saqlash = await SharedPreferences.getInstance();
-      await ozgarishni_saqlash.setInt("til ozgarish", 0);
+      await _prefs?.setInt("til ozgarish", 0);
     }
     if(holat=="ING"){
       _holat = 1;
       notifyListeners();
-      final ozgarishni_saqlash = await SharedPreferences.getInstance();
-      await ozgarishni_saqlash.setInt("til ozgarish", 1);
+      await _prefs?.setInt("til ozgarish", 1);
     }
     if(holat=="RU"){
       _holat = 2;
       notifyListeners();
-      final ozgarishni_saqlash = await SharedPreferences.getInstance();
-      await ozgarishni_saqlash.setInt("til ozgarish",2);
+      await _prefs?.setInt("til ozgarish",2);
     }
 
   }
-
-  Future<void> User_hoalti() async {
-    final user_holat = await SharedPreferences.getInstance();
-    user_malumot = user_holat.getInt("user holat") ?? null;
+  Future<void> userHoalti() async {
+    _userMalumot = _prefs?.getInt("user holat") ;
     notifyListeners();
   }
-
-  void Ozargan_User(int? yangiIndex) async {
-    user_malumot = yangiIndex;
-    notifyListeners();
-    final user_holat = await SharedPreferences.getInstance();
+  Future<void> ozarganUser(int? yangiIndex) async {
     if (yangiIndex == null) {
-      await user_holat.remove("user holat");
+      await _prefs?.remove("user holat");
     } else {
-      await user_holat.setInt("user holat", yangiIndex!);
+      await _prefs?.setInt("user holat", yangiIndex);
     }
-  }
+    _userMalumot = yangiIndex;
 
-  String Holat(int index) {
+  }
+  String holatAniqlash(int index) {
     if (holat == 0) {
       return tillar[index].ozbekcha;
     } else if (holat == 1) {
@@ -89,7 +87,6 @@ class Tillar extends ChangeNotifier {
       return tillar[index].ruscha;
     }
   }
-
   String tarjima(Koptill koptillObekt) {
     if (holat == 0) {
       return koptillObekt.ozbekcha;
@@ -99,20 +96,12 @@ class Tillar extends ChangeNotifier {
       return koptillObekt.ruscha;
     }
   }
-
-  int chip_holat = 0;
-
-  void chip_holathoat(int chip) {
-    chip_holat = chip;
+  void chipHolatOzgartir(int chip) {
+    _chipHolat = chip;
     notifyListeners();
   }
-
-  bool tahrilash = false;
-
-
-
-  void tahrilang(bool ozgarish) {
-    tahrilash=ozgarish;
+  void tahrilangOzgatir(bool ozgarish) {
+    _tahrilash=ozgarish;
     notifyListeners();
   }
 

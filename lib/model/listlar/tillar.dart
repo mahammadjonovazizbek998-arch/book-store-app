@@ -115,5 +115,5 @@ List<Koptill> tillar = [
   Koptill(ozbekcha: "Narx", ruscha: "Цена", ingilzch: "Price"),
 Koptill(ozbekcha: "Savatchaga qo'shish", ruscha: "добавить в корзину", ingilzch: "Add to Cart"),
   Koptill(ozbekcha: "Savatdan olib tashlash", ruscha: "Удалить из корзины", ingilzch: "Remove from cart"),
-Koptill(ozbekcha: "Tavsif:", ruscha: "Описание:", ingilzch: "Description:")
+Koptill(ozbekcha: "Tavsif:", ruscha: "Описание:", ingilzch: "Description:"),
 ];

@@ -1,14 +1,14 @@
 class Model {
-  String Username;
-  String Email;
-  String Password;
-  String Confirm_Password;
+  String username;
+  String email;
+  String password;
+  String confirmPassword;
 
   Model({
-    required this.Username,
-    required this.Email,
-    required this.Password,
-    required this.Confirm_Password,
+    required this.username,
+    required this.email,
+    required this.password,
+    required this.confirmPassword,
   });
 }
 
@@ -26,49 +26,49 @@ class Koptill {
 
 class Kitob {
   String rasim;
-  Koptill Janri;
+  Koptill janri;
   Koptill nomi;
-  Koptill Mualif;
+  Koptill mualif;
   int narhi;
   int? chegirma;
-  List<DateTime>sotuv_vaqtlari;
-DateTime yuklangan_vaqti;
-  bool s_oldimi = false;
+  List<DateTime>sotuvVaqtlari;
+DateTime yuklanganVaqti;
+  bool sOldimi = false;
   int? reyting;
-double global_reyting;
+double globalReyting;
   Kitob({
     required this.rasim,
-    required this.Janri,
+    required this.janri,
     required this.nomi,
     required this.narhi,
-    required this.Mualif,
-    required this.s_oldimi,
+    required this.mualif,
+    required this.sOldimi,
     this.chegirma,
-    required this.sotuv_vaqtlari,
-    required this.yuklangan_vaqti,
+    required this.sotuvVaqtlari,
+    required this.yuklanganVaqti,
     this.reyting,
-    required this.global_reyting
+    required this.globalReyting
   });
 }
 
 class KKitob {
   String rasim;
-  Koptill Janir;
+  Koptill janir;
   Koptill nomi;
-  Koptill Mualif;
-DateTime yukalndigan_vaqt;
+  Koptill mualif;
+DateTime yukalndiganVaqt;
 
   KKitob({
-    required this.Mualif,
+    required this.mualif,
     required this.nomi,
     required this.rasim,
-    required this.Janir,
-    required this.yukalndigan_vaqt,
+    required this.janir,
+    required this.yukalndiganVaqt,
   });
 }
 
-class Savad_p{
+class SavadP{
   Kitob kitob;
   int son;
-  Savad_p({required this.kitob,required this.son});
+  SavadP({required this.kitob,required this.son});
 }
