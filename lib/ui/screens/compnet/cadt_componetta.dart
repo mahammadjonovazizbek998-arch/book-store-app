@@ -1,10 +1,11 @@
 
-import 'package:bookstore_app/ThemeData/app_theme.dart';
-import 'package:bookstore_app/model/listlar/kkitob.dart';
+
 import 'package:bookstore_app/model/model.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../provaydir/till.dart';
+import '../../../theme_data/app_theme.dart';
 import '../asosiy/provydir/provaydir.dart';
 import 'holati.dart';
 
@@ -15,8 +16,8 @@ class CadtComponetta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final asosiyProv = Provider.of<AsosiyProvaydir>(context,);
-    final prov = Provider.of<Tillar>(context);
+    final asosiyProv =context.watch<AsosiyProvaydir>();
+    final prov = context.watch<Tillar>();
     final myTheme=Theme.of(context).extension<AppTheme>()!;
     return GestureDetector(
       onTap: () {
@@ -35,7 +36,7 @@ class CadtComponetta extends StatelessWidget {
               width: MediaQuery.of(context).size.width * 0.35,
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage(
+                  image: CachedNetworkImageProvider(
                     asosiyProv.engYaxshiTakliflart[index].rasim,
                   ),
                   fit: BoxFit.fill,
@@ -75,7 +76,7 @@ class CadtComponetta extends StatelessWidget {
                       ),
                     ],
                   ),
-                  (asosiyProv.engYaxshiTakliflart[index].chegirma != null)
+                  (asosiyProv.engYaxshiTakliflart[index].chegirma != 0)
                       ? Row(
                           children: [
                             Column(
@@ -135,7 +136,7 @@ class YangiKitoblarCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<Tillar>(context);
+    final provider = context.watch<Tillar>();
     final myTheme=Theme.of(context).extension<AppTheme>()!;
     return SizedBox(
       width: 180,
@@ -155,7 +156,7 @@ class YangiKitoblarCard extends StatelessWidget {
                 height: 140,
                 decoration: BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage(holat.rasim),
+                    image: CachedNetworkImageProvider(holat.rasim),
                     fit: BoxFit.fill,
                   ),
                   borderRadius: BorderRadius.only(
@@ -203,8 +204,8 @@ class KutilgaKitobComponta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final asosiyProv = Provider.of<AsosiyProvaydir>(context,);
-    final provider = Provider.of<Tillar>(context);
+    final asosiyProv = context.watch<AsosiyProvaydir>();
+    final provider = context.watch<Tillar>();
     final myTheme=Theme.of(context).extension<AppTheme>()!;
     return SizedBox(
       width: 180,
@@ -218,7 +219,7 @@ class KutilgaKitobComponta extends StatelessWidget {
                 height: 140,
                 decoration: BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage(yangiKitoblar[index].rasim),
+                    image: CachedNetworkImageProvider(provider.yangiKitoblar[index].rasim),
                     fit: BoxFit.fill,
                   ),
                   borderRadius: BorderRadius.only(
@@ -233,17 +234,17 @@ class KutilgaKitobComponta extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      provider.tarjima(yangiKitoblar[index].janir),
+                      provider.tarjima(provider.yangiKitoblar[index].janir),
                       maxLines: 1,
                       style: TextStyle(fontSize: 16, color: myTheme.priceDiscount),
                     ),
                     Text(
-                      provider.tarjima(yangiKitoblar[index].nomi),
+                      provider.tarjima(provider.yangiKitoblar[index].nomi),
                       maxLines: 1,
                       style: TextStyle(fontSize: 20),
                     ),
                     Text(
-                      provider.tarjima(yangiKitoblar[index].mualif),
+                      provider.tarjima(provider.yangiKitoblar[index].mualif),
                       maxLines: 1,
                       style: TextStyle(fontSize: 16, color:myTheme.priceDiscount),
                     ),

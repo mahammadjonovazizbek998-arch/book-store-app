@@ -1,12 +1,17 @@
-import 'package:flutter/material.dart';import '../../../../model/listlar/kitob.dart';
+import 'package:flutter/material.dart';
 import '../../../../model/model.dart';
+import '../../../../provaydir/till.dart';
 
 class JanrlarProvydir extends ChangeNotifier {
-  List<Kitob> janlarList = [];
+  Tillar? _tillar;
+  void updateTillar(Tillar yangiTillar) {
+    _tillar = yangiTillar;
+  }
+    List<Kitob> janlarList = [];
   List<Kitob> qidiruvList = [];
   RangeValues currentRange = const RangeValues(0, 1000000);
   void holatFunsiya(Koptill holat) {
-    janlarList = kitoblar
+    janlarList = _tillar!.kitoblar
         .where((kitob) => kitob.janri.ozbekcha == holat.ozbekcha)
         .toList();
 
@@ -18,7 +23,7 @@ class JanrlarProvydir extends ChangeNotifier {
     String query = controller.text.trim().toLowerCase();
 
     if (query.isNotEmpty) {
-      qidiruvList = kitoblar.where((kitob) {
+      qidiruvList = _tillar!.kitoblar.where((kitob) {
         return kitob.nomi.ozbekcha.toLowerCase().contains(query) ||
             kitob.nomi.ruscha.toLowerCase().contains(query) ||
             kitob.nomi.ingilzch.toLowerCase().contains(query) ||
@@ -39,7 +44,7 @@ class JanrlarProvydir extends ChangeNotifier {
   }
   void filtrlash(){
     qidiruvList.clear();
-    qidiruvList=kitoblar.where((kitob){
+    qidiruvList=_tillar!.kitoblar.where((kitob){
       return kitob.narhi>currentRange.start && kitob.narhi<currentRange.end;
     }).toList();
     notifyListeners();

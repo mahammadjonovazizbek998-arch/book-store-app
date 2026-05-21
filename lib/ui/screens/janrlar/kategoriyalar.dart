@@ -1,12 +1,10 @@
 
-
-import 'package:bookstore_app/ui/screens/Janrlar/porvydir/provydir.dart';
+import 'package:bookstore_app/ui/screens/janrlar/porvydir/provydir.dart';
 import 'package:bookstore_app/ui/screens/janrlar/porvydir/tillar_listi.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-import '../../../ThemeData/app_theme.dart' show AppTheme;
 import '../../../provaydir/till.dart';
+import '../../../theme_data/app_theme.dart';
 import '../compnet/cadt_componetta.dart';
 import '../compnet/koproq.dart';
 
@@ -28,13 +26,13 @@ class _KategoriyalarState extends State<Kategoriyalar> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<Tillar>(context);
-
     return MultiProvider(
-      providers: [ChangeNotifierProvider(create: (_) => JanrlarProvydir())],
+      providers: [ChangeNotifierProxyProvider<Tillar ,JanrlarProvydir>(create: (_)=>JanrlarProvydir(), update: (context,tillar,janrlarProvydir){
+        return janrlarProvydir!..updateTillar(tillar);
+      })],
       builder: (context, child) {
-        final pechsprovydir = Provider.of<JanrlarProvydir>(context);
-        final asosiyTil = Provider.of<Tillar>(context);
+        final pechsprovydir = context.watch<JanrlarProvydir>();
+        final provider = context.watch<Tillar>();
         final myTheme=Theme.of(context).extension<AppTheme>()!;
         return Scaffold(
           body: SafeArea(
@@ -98,13 +96,13 @@ class _KategoriyalarState extends State<Kategoriyalar> {
                                                 ),
                                               ),
                                               Text(
-                                                asosiyTil.tarjima(janrlar[2]),
+                                                provider.tarjima(janrlar[2]),
                                                 style: const TextStyle(
                                                   fontSize: 18,
                                                 ),
                                               ),
                                               Text(
-                                                asosiyTil.tarjima(janrlar[3]),
+                                                provider.tarjima(janrlar[3]),
                                                 style: const TextStyle(
                                                   fontSize: 15,
                                                   color: Colors.black54,
@@ -118,14 +116,14 @@ class _KategoriyalarState extends State<Kategoriyalar> {
                                                 MainAxisAlignment.spaceBetween,
                                             children: [
                                               Text(
-                                                asosiyTil.tarjima(janrlar[4]),
+                                                provider.tarjima(janrlar[4]),
                                                 style: const TextStyle(
                                                   fontSize: 15,
                                                   color: Colors.black87,
                                                 ),
                                               ),
                                               Text(
-                                                "${pechsprovydir.currentRange.start.round()} ${asosiyTil.tarjima(janrlar[5])} - ${pechsprovydir.currentRange.end.round()} ${asosiyTil.tarjima(janrlar[5])}",
+                                                "${pechsprovydir.currentRange.start.round()} ${provider.tarjima(janrlar[5])} - ${pechsprovydir.currentRange.end.round()} ${provider.tarjima(janrlar[5])}",
                                               ),
                                             ],
                                           ),
@@ -175,13 +173,13 @@ class _KategoriyalarState extends State<Kategoriyalar> {
                                                           pechsprovydir
                                                               .qidiruvList,
                                                       malumotMatni:
-                                                          "${pechsprovydir.currentRange.start.round()} ${asosiyTil.tarjima(janrlar[5])} - ${pechsprovydir.currentRange.end.round()} ${asosiyTil.tarjima(janrlar[5])}",
+                                                          "${pechsprovydir.currentRange.start.round()} ${provider.tarjima(janrlar[5])} - ${pechsprovydir.currentRange.end.round()} ${provider.tarjima(janrlar[5])}",
                                                     ),
                                                   ),
                                                 );
                                               },
                                               child: Text(
-                                                asosiyTil.tarjima(janrlar[6]),
+                                                provider.tarjima(janrlar[6]),
                                                 style: const TextStyle(
                                                   fontSize: 15,
                                                   color: Colors.black87,

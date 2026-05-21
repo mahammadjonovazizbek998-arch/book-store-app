@@ -1,12 +1,10 @@
 
-
 import 'package:bookstore_app/ui/screens/savat/til.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-import '../../../ThemeData/app_theme.dart';
 import '../../../provaydir/savat_provydir.dart';
 import '../../../provaydir/till.dart';
+import '../../../theme_data/app_theme.dart';
 import 'componet/savta_componet.dart';
 
 class Savat extends StatefulWidget {
@@ -19,10 +17,11 @@ class Savat extends StatefulWidget {
 class _SavatState extends State<Savat> {
   @override
   Widget build(BuildContext context) {
-    final pechsprovydir = Provider.of<SavatProvydir>(context);
-    final asosiytil = Provider.of<Tillar>(context);
+    final pechsprovydir =context.watch<SavatProvydir>();
+    final asosiytil =context.watch<Tillar>();
     final myTheme=Theme.of(context).extension<AppTheme>()!;
-    return Scaffold(
+    return pechsprovydir.savat?Center(child: CircularProgressIndicator(),):
+      Scaffold(
       appBar: AppBar(
         title: Text(
           asosiytil.tarjima(savatTil[0]),

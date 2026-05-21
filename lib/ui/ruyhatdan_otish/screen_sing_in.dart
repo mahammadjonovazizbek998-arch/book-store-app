@@ -1,12 +1,10 @@
 
 import 'package:bookstore_app/ui/ruyhatdan_otish/screen_register.dart';
 import 'package:bookstore_app/ui/screens/screen_home.dart';
-import 'package:bookstore_app/model/listlar/screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-import '../../ThemeData/app_theme.dart';
 import '../../provaydir/till.dart';
+import '../../theme_data/app_theme.dart';
 
 class ScreenSingIn extends StatefulWidget {
   const ScreenSingIn({super.key});
@@ -26,6 +24,10 @@ class _ScreenSingInState extends State<ScreenSingIn> {
 
   @override
   void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<Tillar>().getUser();
+    });
+
     usercontroller = TextEditingController();
     passwodcontroller = TextEditingController();
     super.initState();
@@ -42,9 +44,10 @@ class _ScreenSingInState extends State<ScreenSingIn> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<Tillar>(context);
+    final provider = context.watch<Tillar>();
     final myTheme=Theme.of(context).extension<AppTheme>()!;
-    return Scaffold(
+    return provider.userBool?Center(child: CircularProgressIndicator(),):
+      Scaffold(
       backgroundColor: myTheme.background,
       appBar: AppBar(
         backgroundColor:myTheme.background,
@@ -122,13 +125,13 @@ class _ScreenSingInState extends State<ScreenSingIn> {
                           erorPaol = null;
                           errorEmyil = null;
                           if (formKey.currentState!.validate()) {
-                            int index = screen.indexWhere(
+                            int index = provider.screen.indexWhere(
                               (qiymat) =>
                                   qiymat.email == usercontroller.text ||
                                   qiymat.username == usercontroller.text,
                             );
                             if (index != -1) {
-                              if (screen[index].password ==
+                              if (provider.screen[index].password ==
                                   passwodcontroller.text) {
                                 Navigator.push(
                                   context,
@@ -136,7 +139,7 @@ class _ScreenSingInState extends State<ScreenSingIn> {
                                     builder: (context) => ScreenHome(),
                                   ),
                                 );
-                                provider.ozarganUser(index);
+                                provider.ozarganUser(provider.screen[index].id!);
                               } else {
                                 setState(() {
                                   passwodcontroller.clear();

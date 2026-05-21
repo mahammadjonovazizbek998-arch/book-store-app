@@ -2,9 +2,9 @@ import 'package:bookstore_app/ui/screens/profil/profil_list.dart';
 import 'package:bookstore_app/provaydir/till.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-import '../../../ThemeData/app_theme.dart';
+import '../../../theme_data/app_theme.dart';
 import 'componet/cadir_bol.dart';
+import 'componet/kutubXona.dart';
 
 class Profil extends StatefulWidget {
   const Profil({super.key});
@@ -18,9 +18,10 @@ class _ProfilState extends State<Profil> {
 
   @override
   Widget build(BuildContext context) {
-    final asosiyprovydir = Provider.of<Tillar>(context);
+    final asosiyprovydir = context.watch<Tillar>();
     final myTheme=Theme.of(context).extension<AppTheme>()!;
-    return Scaffold(
+    return asosiyprovydir.userBool?Center(child: CircularProgressIndicator(),):
+      Scaffold(
       resizeToAvoidBottomInset: true,
       appBar: AppBar(
         title: Text(
@@ -129,7 +130,7 @@ class _ProfilState extends State<Profil> {
           if (asosiyprovydir.chipHolat == 1)
             SliverPadding(
               padding: EdgeInsets.only(left: 15, right: 15, top: 25),
-              sliver: SliverToBoxAdapter(),
+              sliver: SliverToBoxAdapter(child: Kutubxona(),),
             ),
         ],
       ),

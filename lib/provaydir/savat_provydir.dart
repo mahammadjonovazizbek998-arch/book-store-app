@@ -1,17 +1,33 @@
-import 'package:flutter/cupertino.dart';
+import 'dart:convert';
 
+import 'package:bookstore_app/provaydir/till.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:http/http.dart ' as http;
 import '../model/model.dart';
 
 class SavatProvydir extends ChangeNotifier {
+  Tillar? _tillar;
+
+  void updateTillar(Tillar yangiTillar) {
+    _tillar = yangiTillar;
+  }
+
   int _selectedIndex = 0;
-  int get selectedIndex=>_selectedIndex;
+
+  int get selectedIndex => _selectedIndex;
   List<SavadP> svadP = [];
   double _qiymat = 0;
-  double get qiymat=>_qiymat;
+
+  double get qiymat => _qiymat;
   int _kotonSoni = 0;
-  int get kotonSoni=>_kotonSoni;
+
+  int get kotonSoni => _kotonSoni;
   double _jamiSumma = 0;
-  double get jamiSumma=>_jamiSumma;
+
+  double get jamiSumma => _jamiSumma;
+  bool _savat = false;
+
+  bool get savat => _savat;
 
   void botiNBArAlmashtir(int yangiIndeks) {
     _selectedIndex = yangiIndeks;
@@ -97,7 +113,7 @@ class SavatProvydir extends ChangeNotifier {
   }
 
   int kitonSoni() {
-    _kotonSoni=0;
+    _kotonSoni = 0;
     for (var qiyma in svadP) {
       _kotonSoni += qiyma.son;
     }
@@ -105,7 +121,7 @@ class SavatProvydir extends ChangeNotifier {
   }
 
   double ummiySumma() {
-   _jamiSumma=0;
+    _jamiSumma = 0;
     for (var element in svadP) {
       double bittaKitobNarxi = 0;
       if (element.kitob.chegirma != null) {
@@ -120,11 +136,50 @@ class SavatProvydir extends ChangeNotifier {
 
     return _jamiSumma;
   }
-  void sotibOlish(){
-for (var obekt in svadP) {
-  obekt.kitob.sOldimi=true;
-}
-svadP.clear();
-notifyListeners();
+
+  void isLoding(bool sad) {
+    _savat = sad;
+    notifyListeners();
+  }
+
+  Future<void> sotibOlish() async {
+    if (svadP.isNotEmpty) {
+      try {
+        isLoding(true);
+        final url = Uri.parse(
+          "https://fir-ishlashni-organish-default-rtdb.firebaseio.com/savat.json",
+        );
+        for (var body in svadP) {
+          final url2 = Uri.parse(
+            "https://fir-ishlashni-organish-default-rtdb.firebaseio.com/kitob/${body.kitob.id}.json",
+          );
+          final response = await http.post(
+            url,
+            body: jsonEncode({
+              "id": body.kitob.id,
+              "bookCount": body.son,
+              "status": "Order Placed",
+              "userId": _tillar?.userMalumot,
+            }),
+          );
+          List<DateTime> list =List.from( body.kitob.sotuvVaqtlari);
+          for(int i=0;i<body.son;i++){
+            list.add(DateTime.now());
+          }
+          List<String> stringList=list.map((e)=>e.toIso8601String()).toList();
+          final response2 = await http.patch(
+            url2,
+            body: jsonEncode({"sotuvVaqtlari": stringList}),
+          );
+          if (response.statusCode >= 400 || response2.statusCode >= 400) {
+            throw Exception("Ma'lumot yuborishda xato");
+          }
+        }
+        svadP.clear();
+        isLoding(false);
+      } catch (e) {
+        rethrow;
+      }
+    }
   }
 }

@@ -1,10 +1,10 @@
 import 'package:bookstore_app/model/model.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-import '../../../../ThemeData/app_theme.dart';
 import '../../../../provaydir/savat_provydir.dart';
 import '../../../../provaydir/till.dart';
+import '../../../../theme_data/app_theme.dart';
 import '../til.dart';
 
 class SavtaComponet extends StatelessWidget {
@@ -14,8 +14,8 @@ class SavtaComponet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<Tillar>(context);
-    final pechsprovydir = Provider.of<SavatProvydir>(context);
+    final provider = context.watch<Tillar>();
+    final pechsprovydir =context.watch<SavatProvydir>();
     final myTheme = Theme.of(context).extension<AppTheme>()!;
     return Padding(
       padding: const EdgeInsets.only(left: 15, right: 15),
@@ -33,7 +33,7 @@ class SavtaComponet extends StatelessWidget {
                     width: 140,
                     decoration: BoxDecoration(
                       image: DecorationImage(
-                        image: AssetImage(holat.kitob.rasim),
+                        image: CachedNetworkImageProvider(holat.kitob.rasim),
                         fit: BoxFit.fill,
                       ),
                       borderRadius: BorderRadius.only(
@@ -81,7 +81,7 @@ class SavtaComponet extends StatelessWidget {
                               ),
                               TextSpan(
                                 text: "${pechsprovydir.kitob(holat)}",
-                                style: TextStyle(fontSize: 16),
+                                style: TextStyle(fontSize: 16,color: myTheme.chipSelected),
                               ),
                             ],
                           ),
@@ -102,7 +102,7 @@ class SavtaComponet extends StatelessWidget {
                               TextSpan(
                                 text:
                                     "${pechsprovydir.kitob(holat) * holat.son}",
-                                style: TextStyle(fontSize: 16),
+                                style: TextStyle(fontSize: 16,color:myTheme.chipSelected ),
                               ),
                             ],
                           ),

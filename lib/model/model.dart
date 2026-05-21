@@ -1,10 +1,11 @@
 class Model {
+  String? id;
   String username;
   String email;
   String password;
   String confirmPassword;
 
-  Model({
+  Model({this.id,
     required this.username,
     required this.email,
     required this.password,
@@ -25,6 +26,7 @@ class Koptill {
 }
 
 class Kitob {
+  String? id;
   String rasim;
   Koptill janri;
   Koptill nomi;
@@ -33,16 +35,14 @@ class Kitob {
   int? chegirma;
   List<DateTime>sotuvVaqtlari;
 DateTime yuklanganVaqti;
-  bool sOldimi = false;
-  int? reyting;
+  double? reyting;
 double globalReyting;
-  Kitob({
+  Kitob({ this.id,
     required this.rasim,
     required this.janri,
     required this.nomi,
     required this.narhi,
     required this.mualif,
-    required this.sOldimi,
     this.chegirma,
     required this.sotuvVaqtlari,
     required this.yuklanganVaqti,
@@ -52,13 +52,14 @@ double globalReyting;
 }
 
 class KKitob {
+  String? id;
   String rasim;
   Koptill janir;
   Koptill nomi;
   Koptill mualif;
 DateTime yukalndiganVaqt;
 
-  KKitob({
+  KKitob({ this.id,
     required this.mualif,
     required this.nomi,
     required this.rasim,
@@ -71,4 +72,12 @@ class SavadP{
   Kitob kitob;
   int son;
   SavadP({required this.kitob,required this.son});
+}
+class Kutubxona{
+  String userId;
+  String id;
+ int bookCount;
+ String status;
+ String bookId;
+ Kutubxona({required this.id,required this.bookCount,required this.bookId,required this.status,required this.userId});
 }

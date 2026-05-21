@@ -1,11 +1,12 @@
 import 'package:bookstore_app/model/model.dart';
 import 'package:bookstore_app/model/listlar/tillar.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../provaydir/savat_provydir.dart';
 import '../../../../provaydir/till.dart';
-import '../../../ThemeData/app_theme.dart';
+import '../../../theme_data/app_theme.dart';
 import '../screen_home.dart';
 
 class HolatiKitob extends StatelessWidget {
@@ -15,8 +16,8 @@ class HolatiKitob extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<Tillar>(context);
-    final svatP = Provider.of<SavatProvydir>(context);
+    final provider = context.watch<Tillar>();
+    final svatP = context.watch<SavatProvydir>();
     final myTheme = Theme.of(context).extension<AppTheme>()!;
     return Scaffold(
       appBar: AppBar(
@@ -83,7 +84,7 @@ class HolatiKitob extends StatelessWidget {
                   height: 200,
                   decoration: BoxDecoration(
                     image: DecorationImage(
-                      image: AssetImage(model.rasim),
+                      image: CachedNetworkImageProvider(model.rasim),
                       fit: BoxFit.fill,
                     ),
                     borderRadius: BorderRadius.circular(13),

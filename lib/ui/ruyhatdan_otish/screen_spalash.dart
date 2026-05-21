@@ -5,8 +5,7 @@ import 'package:bookstore_app/provaydir/till.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../ThemeData/app_theme.dart';
-
+import '../../theme_data/app_theme.dart';
 class ScreenSpalash extends StatefulWidget {
   const ScreenSpalash({super.key});
 

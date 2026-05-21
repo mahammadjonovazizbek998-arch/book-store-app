@@ -1,11 +1,11 @@
 
-import 'package:bookstore_app/ThemeData/app_theme.dart';
 import 'package:bookstore_app/ui/screens/savat/savat.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../provaydir/savat_provydir.dart';
 import '../../provaydir/till.dart';
+import '../../theme_data/app_theme.dart';
 import 'Asosiy/Asosiy.dart';
 import 'Janrlar/Kategoriyalar.dart';
 import 'profil/Profil.dart';
@@ -19,6 +19,14 @@ class ScreenHome extends StatefulWidget {
 }
 
 class _ScreenHomeState extends State<ScreenHome> {
+
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<Tillar>().getFerbas();
+    });
+    super.initState();
+  }
   List<Widget> pegs=[
     Asosiy(),
     Kategoriyalar(),
@@ -28,10 +36,12 @@ class _ScreenHomeState extends State<ScreenHome> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<Tillar>(context);
-    final svatProvydir=Provider.of<SavatProvydir>(context);
+    final provider = context.watch<Tillar>();
+    final svatProvydir = context.watch<SavatProvydir>();
     final myTheme=Theme.of(context).extension<AppTheme>()!;
-    return Scaffold(
+    return provider.isGEtFerbas?
+        Center(child: CircularProgressIndicator(),):
+      Scaffold(
       body: pegs[svatProvydir.selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
@@ -87,3 +97,4 @@ class _ScreenHomeState extends State<ScreenHome> {
     );
   }
 }
+

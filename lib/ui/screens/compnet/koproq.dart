@@ -1,7 +1,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../model/listlar/kkitob.dart';
 import '../../../../provaydir/till.dart';
 import 'cadt_componetta.dart';
 
@@ -14,7 +13,7 @@ class Koproq extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     {
-      final provider = Provider.of<Tillar>(context);
+      final provider = context.watch<Tillar>();
       return Scaffold(
         appBar: AppBar(
           title: Text(malumotMatni, style: TextStyle(fontSize: 24)),
@@ -26,12 +25,12 @@ class Koproq extends StatelessWidget {
           itemCount:kelyatganList.length,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
-            childAspectRatio: (kelyatganList == yangiKitoblar)
+            childAspectRatio: (kelyatganList == provider.yangiKitoblar)
                 ? 0.65:0.75,
           ),
           itemBuilder: (context, index) {
 
-            if (kelyatganList == yangiKitoblar) {
+            if (kelyatganList == provider.yangiKitoblar) {
                 return KutilgaKitobComponta(index: index);
               } else  {
                 return YangiKitoblarCard(
